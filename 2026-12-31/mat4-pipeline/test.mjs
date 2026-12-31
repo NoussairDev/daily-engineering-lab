@@ -10,3 +10,5 @@ approx(t[0], 3); approx(t[1], -2); approx(t[2], 6);
 const tr = mat4Mul(mat4Translate(1, 0, 0), mat4Scale(2, 3, 4));
 const s = mat4TransformVec4(tr, [1, 1, 1, 1]);
 approx(s[0], 3); approx(s[1], 3); approx(s[2], 4);
+const r = mat4TransformVec4(mat4RotY(Math.PI / 2), [0, 0, 1, 1]);
+approx(r[0], 1); approx(r[2], 0);
