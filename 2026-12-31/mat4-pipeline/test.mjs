@@ -12,3 +12,7 @@ const s = mat4TransformVec4(tr, [1, 1, 1, 1]);
 approx(s[0], 3); approx(s[1], 3); approx(s[2], 4);
 const r = mat4TransformVec4(mat4RotY(Math.PI / 2), [0, 0, 1, 1]);
 approx(r[0], 1); approx(r[2], 0);
+const vp = mat4Mul(mat4Perspective(degToRad(60), 16/9, 0.1, 100), mat4LookAt([0, 0, 5], [0, 0, 0]));
+const px = projectPoint(vp, [0, 0, 0], 1920, 1080);
+approx(px[0], 960); approx(px[1], 540);
+console.log('mat4-pipeline OK:', px.map((v) => Number(v.toFixed(2))));
