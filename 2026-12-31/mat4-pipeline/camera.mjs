@@ -10,3 +10,10 @@ export function mat4LookAt(eye, target, up = [0, 1, 0]) {
   m[2]=z[0]; m[6]=z[1]; m[10]=z[2]; m[14]=-dot3(z, eye);
   return m;
 }
+export function mat4Perspective(fovYRad, aspect, near, far) {
+  const f = 1 / Math.tan(fovYRad * 0.5);
+  const nf = 1 / (near - far);
+  const m = new Float32Array(16);
+  m[0] = f / aspect; m[5] = f; m[10] = (far + near) * nf; m[11] = -1; m[14] = 2 * far * near * nf;
+  return m;
+}
