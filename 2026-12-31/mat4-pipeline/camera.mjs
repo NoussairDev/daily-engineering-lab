@@ -31,3 +31,4 @@ export function projectPoint(mvp, p, width, height) {
   if (w <= 0) return null;
   return [((x / w) * 0.5 + 0.5) * width, (0.5 - (y / w) * 0.5) * height, z / w];
 }
+export const degToRad = (deg) => (deg * Math.PI) / 180;
