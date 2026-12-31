@@ -5,3 +5,4 @@ export function mat4Scale(sx, sy, sz) { const m = mat4Identity(); m[0]=sx; m[5]=
 export function mat4RotX(rad) { const c=Math.cos(rad), s=Math.sin(rad), m=mat4Identity(); m[5]=c; m[6]=s; m[9]=-s; m[10]=c; return m; }
 export function mat4RotY(rad) { const c=Math.cos(rad), s=Math.sin(rad), m=mat4Identity(); m[0]=c; m[2]=-s; m[8]=s; m[10]=c; return m; }
 export function mat4RotZ(rad) { const c=Math.cos(rad), s=Math.sin(rad), m=mat4Identity(); m[0]=c; m[1]=s; m[4]=-s; m[5]=c; return m; }
+export function mat4Mul(a, b) { const o = new Float32Array(16); for (let c=0;c<4;c++) for (let r=0;r<4;r++) o[c*4+r] = a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]; return o; }
