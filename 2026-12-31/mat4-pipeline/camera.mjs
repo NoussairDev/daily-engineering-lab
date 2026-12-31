@@ -23,3 +23,11 @@ export function mat4Ortho(l, r, b, t, n, f) {
   m[12]=-(r+l)/(r-l); m[13]=-(t+b)/(t-b); m[14]=-(f+n)/(f-n);
   return m;
 }
+export function projectPoint(mvp, p, width, height) {
+  const x = mvp[0]*p[0]+mvp[4]*p[1]+mvp[8]*p[2]+mvp[12];
+  const y = mvp[1]*p[0]+mvp[5]*p[1]+mvp[9]*p[2]+mvp[13];
+  const z = mvp[2]*p[0]+mvp[6]*p[1]+mvp[10]*p[2]+mvp[14];
+  const w = mvp[3]*p[0]+mvp[7]*p[1]+mvp[11]*p[2]+mvp[15];
+  if (w <= 0) return null;
+  return [((x / w) * 0.5 + 0.5) * width, (0.5 - (y / w) * 0.5) * height, z / w];
+}
