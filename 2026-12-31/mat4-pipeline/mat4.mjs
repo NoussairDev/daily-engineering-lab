@@ -1,2 +1,3 @@
 export const mat4Identity = () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
 export const mat4Zero = () => new Float32Array(16);
+export function mat4Translate(tx, ty, tz) { const m = mat4Identity(); m[12]=tx; m[13]=ty; m[14]=tz; return m; }
