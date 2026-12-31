@@ -17,3 +17,9 @@ export function mat4Perspective(fovYRad, aspect, near, far) {
   m[0] = f / aspect; m[5] = f; m[10] = (far + near) * nf; m[11] = -1; m[14] = 2 * far * near * nf;
   return m;
 }
+export function mat4Ortho(l, r, b, t, n, f) {
+  const m = mat4Identity();
+  m[0]=2/(r-l); m[5]=2/(t-b); m[10]=-2/(f-n);
+  m[12]=-(r+l)/(r-l); m[13]=-(t+b)/(t-b); m[14]=-(f+n)/(f-n);
+  return m;
+}
