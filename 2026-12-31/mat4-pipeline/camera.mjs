@@ -1,2 +1,12 @@
 import {cross3, dot3, norm3, sub3} from './vec3.mjs';
 import {mat4Identity} from './mat4.mjs';
+export function mat4LookAt(eye, target, up = [0, 1, 0]) {
+  const z = norm3(sub3(eye, target));
+  const x = norm3(cross3(up, z));
+  const y = cross3(z, x);
+  const m = mat4Identity();
+  m[0]=x[0]; m[4]=x[1]; m[8]=x[2]; m[12]=-dot3(x, eye);
+  m[1]=y[0]; m[5]=y[1]; m[9]=y[2]; m[13]=-dot3(y, eye);
+  m[2]=z[0]; m[6]=z[1]; m[10]=z[2]; m[14]=-dot3(z, eye);
+  return m;
+}
